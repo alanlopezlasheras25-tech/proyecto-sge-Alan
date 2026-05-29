@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo ERP - Guía de Implementación</title>
+    <link rel="stylesheet" href="./index.css">
+    <style>
+    
+        .flex-container {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-top: 15px;
+            margin-bottom: 35px;
+        }
+        .flex-text {
+            flex: 1.2;
+            min-width: 280px;
+        }
+        .flex-image {
+            flex: 0.8;
+            min-width: 280px;
+        }
+        .flex-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: block;
+        }
+        
+        @media (max-width: 850px) {
+            .flex-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">SGE Solutions</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="sge.html">¿Qué es un SGE?</a></li>
+            <li><a href="odoo.html">Odoo</a></li>
+        </ul>
+
+        <div class="hamburger" id="hamburger">
+            ☰
+        </div>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>Manual de Instalación y Configuración de Odoo ERP</h1>
+    <p>Guía paso a paso para la puesta en marcha, administración, seguridad y explotación de datos.</p>
+</section>
+
+<section class="content">
+
+    <h2>1. Instalación del SGE (Odoo Community)</h2>
+    <p>
+        Para este proyecto se optó por la versión <strong>Odoo Community Edition</strong> debido a su naturaleza de código abierto y su flexibilidad para entornos locales. El proceso de instalación se detalla a continuación:
+    </p>
+    
+    <ol style="margin-left: 20px; margin-bottom: 20px;">
+        <li>
+            <div class="flex-container">
+                <div class="flex-text">
+                    <strong>Descarga del instalador:</strong> Accedimos a la web oficial de Odoo nocturnos (nightly) o la sección de descargas y seleccionamos el ejecutable para nuestro sistema operativo (por ejemplo, instalador <code>.exe</code> para Windows o el repositorio para Ubuntu/Debian).
+                </div>
+                <div class="flex-image">
+                    <img src="./img/instala1.jpg" alt="Paso 1 de instalación">
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="flex-container">
+                <div class="flex-text">
+                    <strong>Configuración de la Base de Datos:</strong> Durante el asistente, se seleccionó la instalación conjunta de <strong>PostgreSQL</strong>, el motor de base de datos relacional que utiliza Odoo obligatoriamente para almacenar la información.
+                </div>
+                <div class="flex-image">
+                    <img src="./img/instalacion2.jpg" alt="Paso 2 de instalación">
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="flex-container">
+                <div class="flex-text">
+                    <strong>Lanzamiento del Asistente Web:</strong> Una vez finalizada la instalación de los servicios, se abrió automáticamente el navegador en la dirección local <code>http://localhost:8069</code>.
+                </div>
+                <div class="flex-image">
+                    <img src="./img/insta3.jpg" alt="Paso 3 de instalación">
+                </div>
+            </div>
+        </li>
+        <li style="margin-bottom: 35px;">
+            <strong>Creación de la Master Password:</strong> Se configuró la contraseña maestra del sistema, el nombre de la primera base de datos, el correo del administrador y la contraseña de acceso, seleccionando el idioma (Español) y el país.
+        </li>
+    </ol>
+
+    <div class="flex-container">
+        <div class="flex-text">
+            <blockquote style="background: #e9ecef; border-left: 5px solid #0d6efd; padding: 15px; margin: 0; border-radius: 4px;">
+                <strong>Nota importante:</strong> Es fundamental guardar la <em>Master Password</em> generada por Odoo, ya que es el único mecanismo de seguridad que permite duplicar, eliminar o realizar copias de seguridad (backups) de la base de datos en el futuro.
+            </blockquote>
+        </div>
+        <div class="flex-image">
+            <img src="./img/instala.jpg" alt="Instalación y creación de Base de Datos en Odoo">
+        </div>
+    </div>
+
+
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 40px 0;">
+
+    <h2>2. Administración y Configuración Inicial del Sistema</h2>
+    <p>
+        Una vez dentro del panel principal de Odoo, procedimos a estructurar el entorno empresarial básico para que el SGE refleje la realidad operativa de la organización:
+    </p>
+
+    <ol style="margin-left: 20px; margin-bottom: 20px;">
+        <li style="margin-bottom: 15px;">
+            <strong>Configuración de los Datos de la Empresa:</strong> Accedimos al módulo de <em>Ajustes -> Administrar Compañías</em>. Aquí se rellenó la información legal: Nombre de la empresa, CIF/NIF, dirección, moneda principal (EUR), teléfono y el logotipo corporativo.
+        </li>
+        <li>
+            <div class="flex-container">
+                <div class="flex-text">
+                    <strong>Activación del Modo Desarrollador:</strong> Para configuraciones avanzadas, nos dirigimos a Ajustes y activamos las herramientas de desarrollador (Developer Mode), lo que desbloquea menús técnicos adicionales.
+                </div>
+                <div class="flex-image">
+                    <img src="./img/conf2.jpg" alt="Activación modo desarrollador">
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="flex-container">
+                <div class="flex-text">
+                    <strong>Instalación de Módulos Esenciales:</strong> Los SGE son modulares. Desde el menú <em>Aplicaciones</em>, instalamos los bloques funcionales requeridos por la empresa para empezar a trabajar:
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li><strong>Ventas (Sales):</strong> Para gestionar presupuestos y pedidos.</li>
+                        <li><strong>Facturación (Invoicing):</strong> Para el control de ingresos, gastos y modelos impositivos.</li>
+                        <li><strong>Inventario (Inventory):</strong> Para el control de stock y almacenes.</li>
+                    </ul>
+                </div>
+                <div class="flex-image">
+                    <img src="./img/configuracion.png" alt="Configuración de módulos y datos de empresa en Odoo">
+                </div>
+            </div>
+        </li>
+    </ol>
+
+
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 40px 0;">
+
+    <h2>3. Seguridad y Acceso Seguro: Gestión de Roles y Privilegios</h2>
+    <p>
+        Para garantizar la integridad y confidencialidad de la información corporativa, implementamos una política de control de accesos basada en <strong>roles de usuario (RBAC)</strong>. No todos los empleados deben ver ni editar toda la información.
+    </p>
+
+    <ol style="margin-left: 20px; margin-bottom: 20px;">
+        <li style="margin-bottom: 15px;">
+            <strong>Creación de Usuarios:</strong> Desde <em>Ajustes -> Usuarios y Compañías -> Usuarios</em>, se crearon los perfiles del personal rellenando su nombre y correo electrónico (el cual servirá como login).
+        </li>
+        <li>
+            <div class="flex-container">
+                <div class="flex-text">
+                    <strong>Asignación de Permisos por Módulo:</strong> Odoo no utiliza "roles" genéricos aislados, sino que permite graduar el nivel de acceso aplicación por aplicación. Para cada usuario definimos su nivel jerárquico:
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li><strong>Administrador:</strong> Acceso total de lectura, escritura y modificación en todas las áreas y configuraciones técnicas.</li>
+                        <li><strong>Usuario / Responsable:</strong> Puede gestionar operaciones del módulo (ej. crear facturas o validar stock), pero sin acceso a la configuración del sistema.</li>
+                        <li><strong>Solo Lectura / Propio:</strong> El empleado solo puede ver los documentos que él mismo ha creado (por ejemplo, sus propios partes de horas o sus ventas), ocultando el resto de datos de la empresa.</li>
+                    </ul>
+                </div>
+                <div class="flex-image">
+                    <img src="./img/acceso2.jpg" alt="Permisos de usuario">
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="flex-container">
+                <div class="flex-text">
+                    <strong>Seguridad de Contraseñas:</strong> Se forzó el envío de correos de restablecimiento para que cada usuario asigne una clave personal segura.
+                </div>
+                <div class="flex-image">
+                    <img src="./img/seguridad.jpg" alt="Gestión de permisos y roles de usuario en Odoo">
+                </div>
+            </div>
+        </li>
+    </ol>
+
+
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 40px 0;">
+
+    <h2>4. Elaboración de Informes y Explotación de la Información</h2>
+    <p>
+        Una de las grandes ventajas de un SGE es centralizar los datos para analizarlos. Odoo ofrece un potente motor de informes en tiempo real dinámicos y herramientas nativas para extraer la información.
+    </p>
+
+    <h3>4.1. Generación de Informes Estadísticos y Financieros</h3>
+    <div class="flex-container">
+        <div class="flex-text">
+            <p>
+                Dentro de cualquier módulo operativo (como Ventas o Facturación), se puede acceder al menú de <strong>Análisis e Informes</strong>. El tutorial para su uso consiste en:
+            </p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li style="margin-bottom: 10px;"><strong>Vistas de Gráficos:</strong> Cambiar entre gráficos de barras, líneas o sectores (tartas) para ver de forma visual la evolución de los ingresos o las ventas por empleado.</li>
+                <li style="margin-bottom: 10px;"><strong>Tablas Dinámicas (Pivot View):</strong> Permite agrupar los datos por filas y columnas cruzando variables (por ejemplo: cruzar 'Clientes' en filas con 'Meses del año' en columnas) de la misma manera que se hace en Excel.</li>
+                <li><strong>Filtros y Agrupaciones:</strong> Aplicar filtros personalizados (ej. "Solo facturas pagadas este mes") para limpiar el ruido de los informes globales.</li>
+            </ul>
+        </div>
+        <div class="flex-image">
+            <img src="./img/elaborainfo.jpg" alt="Generación de informes gráficos y tablas dinámicas">
+        </div>
+    </div>
+
+    <h3>4.2. Tutorial paso a paso para la Exportación de Datos</h3>
+    <p>
+        Si se requiere trabajar la información fuera de Odoo, el sistema permite realizar exportaciones masivas siguiendo este procedimiento exacto:
+    </p>
+    
+    <div class="flex-container">
+        <div class="flex-text">
+            <ol style="margin-left: 20px;">
+                <li style="margin-bottom: 10px;">Accede a la vista de <strong>Lista</strong> del documento que deseas exportar (ej: el listado de todos los Clientes o todas las Facturas).</li>
+                <li style="margin-bottom: 10px;">Selecciona los registros individuales usando las casillas de verificación de la izquierda. Si quieres exportarlos todos, marca la casilla maestra de la cabecera.</li>
+                <li style="margin-bottom: 10px;">Haz clic en el botón <strong>Acción</strong> (situado en la parte superior central) y selecciona la opción <strong>Exportar</strong>.</li>
+                <li style="margin-bottom: 10px;">En la ventana emergente:
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Selecciona el formato de salida: <strong>Excel (.xlsx)</strong> o <strong>CSV</strong>.</li>
+                        <li>Añade los campos específicos que quieres meter en el archivo (ej: Nombre, Teléfono, Total Facturado) moviéndolos de la lista de campos disponibles a la lista de campos a exportar.</li>
+                    </ul>
+                </li>
+                <li>Pulsa en el botón <strong>Exportar a fichero</strong> y el navegador descargará automáticamente el documento listo para su análisis técnico.</li>
+            </ol>
+        </div>
+        <div class="flex-image">
+            <img src="./img/exportar.jpg" alt="Asistente de exportación de datos a formato Excel y CSV">
+            <p style="font-style: italic; color: #666; font-size: 0.85em; text-align: center; margin-top: 8px;">Asistente de exportación de datos (Excel/CSV)</p>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>Proyecto SGE - Desarrollo Web</p>
+</footer>
+
+<script src="./script.js"></script>
+
+</body>
+</html>
